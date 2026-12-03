@@ -25,12 +25,16 @@
     <button id="lang" type="button" aria-label="Language"></button>
   </nav>
 </header>
+<nav class="toc" aria-label="Sections"><div>
+  <a href="#s-acc" data-i18n="toc_acc"></a><a href="#s-time" data-i18n="toc_time"></a><a href="#s-wait" data-i18n="toc_wait"></a><a href="#s-ctx" data-i18n="toc_ctx"></a><a href="#s-tasks" data-i18n="toc_tasks"></a><a href="#s-cost" data-i18n="toc_cost"></a><a href="#s-subq" data-i18n="toc_subq"></a><a href="#s-take" data-i18n="toc_take"></a><a href="#s-method" data-i18n="toc_method"></a>
+</div></nav>
 
 <main>
   <section class="hero">
     <p class="kicker" data-i18n="kicker"></p>
     <h1 data-i18n="title"></h1>
     <p class="lede" data-i18n="lede"></p>
+    <div class="stats tldr" id="tldr"></div>
     <div class="legend" id="legend-top"></div>
     <div class="receipt" id="receipt"></div>
     <p class="muted small" data-i18n="receipt_note"></p>
@@ -75,6 +79,7 @@
     <div id="key-tasks"></div>
     <details class="all">
       <summary data-i18n="all_tasks"></summary>
+      <div class="filters" id="task-filter"></div>
       <div id="all-tasks"></div>
     </details>
   </section>

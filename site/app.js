@@ -86,7 +86,7 @@
       models.forEach((m, j) => {
         const v = g.vals[m]; if (v == null) return;
         const y = y0 + j * (barH + gap), w = Math.max(1, x(v));
-        add(s, "path", { d: hbar(left, y, w, barH), style: `fill:${color(m)}` });
+        add(s, "path", { d: hbar(left, y, w, barH), class: "bar", style: `fill:${color(m)};transition-delay:${(i * models.length + j) * 35}ms` });
         add(s, "text", { x: left + w + 6, y: y + barH - 2, class: "val" }, g.text[m]);
         add(s, "rect", { x: 0, y: y - 1, width: W, height: barH + 2, class: "hit", "data-tip": g.tip[m] });
       });
@@ -103,6 +103,8 @@
       wait_ratio: nf(t.savant14.llm_h / others, 1), ttft_max: dur(L.savant14.ttft_max),
       sav_cost: usd(t.savant14.cost), ds_cost: usd(t.dsflash41.cost), ink_cost: usd(t.inkling.cost),
       sav_ttft50: dur(L.savant14.ttft["50"]), sav_ttft90: dur(L.savant14.ttft["90"]),
+      sav_llm: `${nf(t.savant14.llm_h, 1)} h`, ds_llm: `${nf(t.dsflash41.llm_h, 1)} h`, ink_llm: `${nf(t.inkling.llm_h, 1)} h`,
+      ds_ttftmax: dur(L.dsflash41.ttft_max), ink_ttftmax: dur(L.inkling.ttft_max),
       sav_req: nf(t.savant14.requests), sav_score: nf(t.savant14.mean_score, 3), ds_score: nf(t.dsflash41.mean_score, 3), sav_pass: t.savant14.passed, ds_pass: t.dsflash41.passed, ink_pass: t.inkling.passed,
     };
   }
@@ -148,7 +150,7 @@
       ORDER.forEach((m, j) => {
         const r = D.levels.find((l) => l.level === lv && l.model === m);
         const cy = yc + (j - 1) * 9, cx = x(Math.max(lo, r.mean_score));
-        add(s, "circle", { cx, cy, r: 5.5, style: `fill:${color(m)};stroke:var(--paper);stroke-width:2` });
+        add(s, "circle", { cx, cy, r: 5.5, class: "dot", style: `fill:${color(m)};stroke:var(--paper);stroke-width:2;transition-delay:${(i * 3 + j) * 60}ms` });
         add(s, "circle", { cx, cy, r: 11, class: "hit",
           "data-tip": `<b>${M[m].short} · ${lv}</b><br>${T("tt_mean")} ${nf(r.mean_score, 3)}<br>${T("tt_passed")} ${r.passed}/${r.runs}` });
       });
@@ -204,6 +206,10 @@
     const W = width(f), narrow = W < 560, left = narrow ? 4 : 180, right = 16, top = 6, rowH = narrow ? 44 : 30, bottom = 28;
     const H = top + rows.length * rowH + bottom, tmax = Math.ceil(Math.max(...ev.map((e) => e[0])) + 1);
     const x = (t) => left + (t / tmax) * (W - left - right);
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "play"; btn.id = "sse-play"; btn.textContent = T("play");
+    btn.addEventListener("click", () => playSse(s, x, tmax, ev, btn));
+    f.appendChild(btn);
     const s = svg(W, H, T("sse_title"));
     for (let t = 0; t <= tmax; t += 5) {
       add(s, "line", { x1: x(t), x2: x(t), y1: top, y2: H - bottom, class: "grid" });
@@ -216,7 +222,7 @@
       const c = k === "content" ? color("savant14") : k === "reasoning" ? "var(--ink)" : "var(--ink-3)";
       const h = k === "reasoning" || k === "keepalive" ? 20 : 12;
       ev.filter((e) => e[1] === k).forEach(([t]) => {
-        add(s, "line", { x1: x(t), x2: x(t), y1: yc - h / 2, y2: yc + h / 2, style: `stroke:${c};stroke-width:${h > 12 ? 3 : 1.5}` });
+        add(s, "line", { x1: x(t), x2: x(t), y1: yc - h / 2, y2: yc + h / 2, class: "ev", "data-t": t, style: `stroke:${c};stroke-width:${h > 12 ? 3 : 1.5}` });
         add(s, "rect", { x: x(t) - 4, y: yc - 12, width: 8, height: 24, class: "hit", "data-tip": `${T("ev_" + k)} · ${nf(t, 2)} s` });
       });
     });
@@ -224,8 +230,27 @@
     if (first) {
       add(s, "line", { x1: x(first[0]), x2: x(first[0]), y1: top, y2: H - bottom, style: "stroke:var(--ink-2);stroke-dasharray:3 3" });
     }
+    add(s, "line", { x1: x(0), x2: x(0), y1: top, y2: H - bottom, class: "cursor", style: `stroke:${color("savant14")};stroke-width:2` });
+    add(s, "text", { x: W - right, y: H - bottom - 6, "text-anchor": "end", class: "clock" }, "");
     f.appendChild(s);
     caption(f, "sse_caption");
+  }
+
+  function playSse(s, x, tmax, ev, btn) {
+    const evs = [...s.querySelectorAll(".ev")], cur = s.querySelector(".cursor"), clock = s.querySelector(".clock");
+    const first = (ev.find((e) => e[1] === "content") || [tmax])[0], last = ev[ev.length - 1][0];
+    evs.forEach((e) => e.classList.remove("on"));
+    s.classList.add("playing"); btn.disabled = true; btn.textContent = T("playing");
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.max(0, Math.min((now - start) / 1000, tmax));
+      evs.forEach((e) => { if (+e.dataset.t <= t) e.classList.add("on"); });
+      cur.setAttribute("x1", x(t)); cur.setAttribute("x2", x(t));
+      clock.textContent = `${nf(t, 1)} s · ${T(t < first ? "ph_think" : t < last ? "ph_answer" : "ph_done")}`;
+      if (t < tmax) requestAnimationFrame(step);
+      else setTimeout(() => { s.classList.remove("playing"); btn.disabled = false; btn.textContent = T("play"); }, 2500);
+    };
+    requestAnimationFrame(step);
   }
 
   function l6Rows() {
@@ -253,10 +278,10 @@
       add(s, "text", { x: x(v), y: H - 8, "text-anchor": "middle" }, ktok(v));
     }
     for (const m of ORDER) {
-      add(s, "polyline", { points: rows.map((r) => `${x(r.size)},${y(r.m[m].ttft)}`).join(" "), style: `fill:none;stroke:${color(m)};stroke-width:2` });
+      add(s, "polyline", { points: rows.map((r) => `${x(r.size)},${y(r.m[m].ttft)}`).join(" "), pathLength: 1, class: "trend", style: `fill:none;stroke:${color(m)};stroke-width:2` });
       for (const r of rows) {
         const cx = x(r.size), cy = y(r.m[m].ttft);
-        add(s, "circle", { cx, cy, r: 4.5, style: `fill:${color(m)};stroke:var(--paper);stroke-width:2` });
+        add(s, "circle", { cx, cy, r: 4.5, class: "dot", style: `fill:${color(m)};stroke:var(--paper);stroke-width:2` });
         add(s, "circle", { cx, cy, r: 10, class: "hit", "data-tip": `<b>${M[m].short} · ${ktok(r.size)}</b><br>${T("tt_median")} ${dur(r.m[m].ttft)}<br>${r.m[m].reps.map((x) => dur(x.ttft_first)).join(" · ")}<br>${T("tt_mean")} ${nf(r.m[m].score, 2)}` });
       }
     }
@@ -277,12 +302,31 @@
   function taskTable(tasks, withNotes) {
     return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${T("th_task")}</th>${ORDER.map((m) =>
       `<th><span class="head-model"><i class="sw sw-${m}"></i>${M[m].short}</span></th>`).join("")}</tr></thead><tbody>${tasks.map((t) =>
-      `<tr><td><div class="task">${t.task}</div>${withNotes && I18N.en["note_" + t.task] ? `<div class="note">${T("note_" + t.task)}</div>` : ""}</td>${ORDER.map((m) =>
+      `<tr data-level="${t.level}"><td><div class="task">${t.task}</div>${withNotes && I18N.en["note_" + t.task] ? `<div class="note">${T("note_" + t.task)}</div>` : ""}</td>${ORDER.map((m) =>
         `<td>${chips(t.models[m])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   function tasks() {
     $("#key-tasks").innerHTML = taskTable(KEY_TASKS.map((k) => D.tasks.find((t) => t.task === k)), true);
-    $("#all-tasks").innerHTML = taskTable(D.tasks, true);
+    $("#task-filter").innerHTML = ["all", ...LEVELS].map((l) =>
+      `<button type="button" class="chip${l === lvFilter ? " on" : ""}" data-lv="${l}">${l === "all" ? T("filter_all") : l}</button>`).join("");
+    $("#all-tasks").innerHTML = taskTable(D.tasks.filter((t) => lvFilter === "all" || t.level === lvFilter), true);
+  }
+  let lvFilter = "all";
+  $("#task-filter").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    lvFilter = b.dataset.lv; tasks();
+  });
+
+  function tldr(v) {
+    const t = D.totals, L = D.latency, sw = `<i class="sw sw-savant14"></i>`;
+    const tiles = [
+      ["tl_pass", `${t.savant14.passed}/80`, `${M.dsflash41.short} ${t.dsflash41.passed} · ${M.inkling.short} ${t.inkling.passed}`],
+      ["tl_cost", usd(t.savant14.cost), `${M.dsflash41.short} ${usd(t.dsflash41.cost)} · ${M.inkling.short} ${usd(t.inkling.cost)}`],
+      ["tl_wait", `${v.wait_ratio}×`, fill(T("tl_wait_s"), v)],
+      ["tl_silence", dur(L.savant14.ttft_max), fill(T("tl_silence_s"), v)],
+    ];
+    $("#tldr").innerHTML = tiles.map(([k, val, sub]) =>
+      `<div class="stat"><div class="k">${sw}${T(k)}</div><div class="v">${val}</div><div class="s">${sub}</div></div>`).join("");
   }
 
   function cost() {
@@ -350,8 +394,31 @@
     document.documentElement.lang = lang;
     document.title = T("doc_title");
     document.querySelectorAll("[data-i18n]").forEach((e) => (e.textContent = fill(T(e.dataset.i18n), v)));
-    chrome(); receipt(); accChart(); timeChart(); latStats(); ttftChart(); sseChart(); ctxChart(); tasks(); cost();
+    chrome(); tldr(v); receipt(); accChart(); timeChart(); latStats(); ttftChart(); sseChart(); ctxChart(); tasks(); cost();
     issues(v); hourChart(); lists(v);
+    reveal();
+  }
+
+  // charts animate in when they scroll into view; the section index follows the reader
+  let io;
+  function reveal() {
+    const figs = document.querySelectorAll(".chart");
+    if (!("IntersectionObserver" in window)) return figs.forEach((f) => f.classList.add("in"));
+    io ||= new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.2 });
+    figs.forEach((f) => { if (!f.classList.contains("in")) io.observe(f); });
+  }
+  function spyToc() {
+    if (!("IntersectionObserver" in window)) return;
+    const links = [...document.querySelectorAll(".toc a")];
+    const spy = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === `#${e.target.id}`));
+      const on = links.find((a) => a.classList.contains("on"));
+      if (on) { const c = on.parentElement; c.scrollLeft = on.offsetLeft - (c.clientWidth - on.offsetWidth) / 2; }
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("section.block").forEach((s) => spy.observe(s));
   }
 
   const savedTheme = store("theme");
@@ -370,5 +437,6 @@
   fetch("data/results.json").then((r) => r.json()).then((d) => {
     D = d; M = Object.fromEntries(d.models.map((m) => [m.key, m]));
     render();
+    requestAnimationFrame(spyToc);
   });
 })();

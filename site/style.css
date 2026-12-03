@@ -163,6 +163,43 @@ details.all summary { cursor: pointer; font-weight: 500; min-height: 32px; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
+.toc { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.toc div { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 18px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.toc a { font-size: 14px; color: var(--ink-2); text-decoration: none; padding: 9px 0 7px; border-bottom: 2px solid transparent; }
+.toc a:hover { color: var(--ink); }
+.toc a.on { color: var(--ink); border-bottom-color: var(--ink); }
+.block { scroll-margin-top: 44px; }
+
+.tldr { margin: 0 0 24px; }
+.tldr .stat { padding: 14px 16px; }
+.tldr .v { font-size: 30px; }
+
+.chart .bar { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.chart.in .bar { transform: none; }
+.chart .val { opacity: 0; transition: opacity .4s ease .7s; }
+.chart.in .val { opacity: 1; }
+.chart .dot { opacity: 0; transition: opacity .5s ease; }
+.chart.in .dot { opacity: 1; }
+.chart .trend { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s ease; }
+.chart.in .trend { stroke-dashoffset: 0; }
+.chart .cursor, .chart .clock { opacity: 0; }
+svg.playing .ev { opacity: 0; }
+svg.playing .ev.on, svg.playing .cursor, svg.playing .clock { opacity: 1; }
+.chart .clock { font: 600 13px var(--mono); fill: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .chart .bar, .chart .val, .chart .dot, .chart .trend { transition: none; transform: none; opacity: 1; stroke-dashoffset: 0; }
+}
+
+.play, .chip {
+  font: 500 13px var(--mono); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule);
+  border-radius: 4px; padding: 5px 11px; cursor: pointer; min-height: 32px; margin: 0 0 12px;
+}
+.play:hover, .chip:hover { border-color: var(--ink-3); }
+.play:disabled { opacity: .6; cursor: default; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.chip { margin: 0; }
+.chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
 @media (max-width: 600px) {
   .hero { padding-top: 30px; }
   .lede { font-size: 17px; }
