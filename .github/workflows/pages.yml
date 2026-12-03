@@ -22,6 +22,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # site data was generated with 3.11; 3.12's compensated float sum() changes some last decimals
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       # the published numbers must match the raw data in the repo
       - name: Published numbers match the raw data
         env:
