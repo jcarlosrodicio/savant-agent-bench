@@ -1,0 +1,18 @@
+fase l4: 16 ejecuciones, presupuesto $1.32, ya gastado $0.5201
+PASS    l4_refactor_compat           savant14   r2 score=1.00   239.4s req=10 peak=22654 $0.0112 
+PASS    l4_refactor_compat           savant14   r0 score=1.00   309.8s req=10 peak=23252 $0.0111 
+PASS    l4_red_herring               savant14   r0 score=1.00    74.2s req=10 peak=16722 $0.0045 
+PASS    l4_refactor_compat           savant14   r1 score=1.00   392.5s req=8 peak=20024 $0.0113 
+PASS    l4_docs_broker               savant14   r0 score=1.00   154.7s req=7 peak=14843 $0.0054 
+PASS    l4_docs_broker               savant14   r1 score=1.00   114.2s req=5 peak=14165 $0.0049 
+PASS    l4_docs_broker               savant14   r2 score=1.00   237.0s req=8 peak=23693 $0.0106 
+PASS    l4_spec_semres               savant14   r0 score=1.00   633.4s req=24 peak=53317 $0.0339 
+PASS    l4_dirty_merge               savant14   r0 score=1.00   447.6s req=34 peak=55765 $0.0305 
+PASS    l4_scale_overlaps            savant14   r1 score=1.00   187.0s req=13 peak=14920 $0.0066 
+PASS    l4_scale_overlaps            savant14   r0 score=1.00   254.1s req=9 peak=16378 $0.0076 
+PASS    l4_coupled_fix               savant14   r0 score=1.00   115.1s req=8 peak=10837 $0.0049 
+PASS    l4_scale_overlaps            savant14   r2 score=1.00   197.6s req=13 peak=14597 $0.0067 
+PASS    l4_config_migration          savant14   r0 score=1.00   227.9s req=14 peak=25127 $0.0105 
+PASS    l4_incident_forensics        savant14   r0 score=1.00   451.9s req=21 peak=36382 $0.0164 
+PASS    l4_constraint_roster         savant14   r0 score=1.00  1945.1s req=40 peak=109964 $0.0641 
+fin fase l4: gastado $0.7603

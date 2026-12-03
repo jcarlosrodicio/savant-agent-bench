@@ -1,0 +1,14 @@
+fase l5: 12 ejecuciones, presupuesto $5.0, ya gastado $0.0000
+PASS    l5_cierre_contable           inkling    r0 score=1.00   191.1s req=35 peak=49164 $0.0202 
+PASS    l5_cierre_contable           dsflash41  r0 score=1.00   314.1s req=28 peak=75279 $0.0275 
+PASS    l5_cuadrante_turnos          dsflash41  r0 score=1.00   326.5s req=27 peak=47859 $0.0206 
+PASS    l5_dossier_due_diligence     dsflash41  r0 score=1.00   158.5s req=15 peak=53397 $0.0157 
+PASS    l5_dossier_due_diligence     inkling    r0 score=1.00   209.1s req=31 peak=61911 $0.0226 
+PARTIAL l5_migracion_crm             inkling    r0 score=0.79   142.4s req=21 peak=35252 $0.0118 
+PASS    l5_migracion_crm             dsflash41  r0 score=1.00   325.3s req=31 peak=64210 $0.0277 
+PARTIAL l5_motor_sql                 inkling    r0 score=0.02   505.7s req=52 peak=165849 $0.1060 
+PARTIAL l5_inventario_evolutivo      dsflash41  r0 score=0.97   283.4s req=30 peak=56643 $0.0255 
+PARTIAL l5_motor_sql                 dsflash41  r0 score=0.02   690.3s req=48 peak=126042 $0.0690 
+PARTIAL l5_inventario_evolutivo      inkling    r0 score=0.95   158.7s req=23 peak=68122 $0.0253 
+PASS    l5_cuadrante_turnos          inkling    r0 score=1.00  1688.4s req=62 peak=157136 $0.1017 
+fin fase l5: gastado $0.4734

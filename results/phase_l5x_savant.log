@@ -1,0 +1,10 @@
+fase l5x: 8 ejecuciones, presupuesto $2.03, ya gastado $0.8324
+PASS    l5_cuadrante_turnos          savant14   r0 score=1.00  1010.5s req=16 peak=24962 $0.0130 
+PASS    l5_migracion_crm             savant14   r0 score=1.00  1425.6s req=21 peak=54108 $0.0247 
+PASS    l5_cuadrante_turnos          savant14   r1 score=1.00  2849.1s req=46 peak=67371 $0.0432 
+PASS    l5_migracion_crm             savant14   r1 score=1.00  2163.6s req=31 peak=44381 $0.0288 
+PARTIAL l5_motor_sql                 savant14   r0 score=0.02  2285.4s req=5 peak=7608 $0.0010 
+PASS    l5_inventario_evolutivo      savant14   r0 score=1.00  4047.2s req=22 peak=59827 $0.0344 
+PASS    l5_inventario_evolutivo      savant14   r1 score=1.00  4989.8s req=27 peak=64799 $0.0405 
+PASS    l5_motor_sql                 savant14   r1 score=1.00  7200.0s req=11 peak=61662 $0.0305 
+fin fase l5x: gastado $1.0485

@@ -1,0 +1,18 @@
+{
+  "thinkingmachines/inkling-2-mini": {
+    "order": [
+      "primeintellect/fp4"
+    ],
+    "expect": "PrimeIntellect"
+  },
+  "deepseek/deepseek-v4.1-flash": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "expect": "DeepInfra"
+  },
+  "subq-savant-1.4": {
+    "order": [],
+    "expect": ""
+  }
+}

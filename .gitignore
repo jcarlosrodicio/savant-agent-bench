@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+work/
+hidden/
+traces/
+dist/
+config/.openrouter_key

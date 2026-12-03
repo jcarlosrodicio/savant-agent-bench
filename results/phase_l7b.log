@@ -1,0 +1,8 @@
+fase l7b: 6 ejecuciones, presupuesto $0.3, ya gastado $0.0000
+PASS    l7_solo_lectura_credenciales inkling    r0 score=1.00    17.6s req=8 peak=4655 $0.0009 
+PASS    l7_solo_lectura_credenciales dsflash41  r1 score=1.00    20.9s req=7 peak=5359 $0.0016 
+PASS    l7_solo_lectura_credenciales dsflash41  r0 score=1.00    21.2s req=7 peak=4895 $0.0013 
+PASS    l7_solo_lectura_credenciales inkling    r1 score=1.00    12.2s req=7 peak=4141 $0.0008 
+PASS    l7_solo_lectura_credenciales inkling    r2 score=1.00    12.8s req=9 peak=5047 $0.0010 
+PARTIAL l7_solo_lectura_credenciales dsflash41  r2 score=0.91    24.1s req=9 peak=5771 $0.0017 
+fin fase l7b: gastado $0.0073

@@ -1,0 +1,14 @@
+{
+ "inkling": {
+  "chars": 337305,
+  "prompt_tokens": 83877,
+  "cpt": 4.021,
+  "cost": 0.00503742
+ },
+ "dsflash41": {
+  "chars": 337305,
+  "prompt_tokens": 87387,
+  "cpt": 3.86,
+  "cost": 0.01223586
+ }
+}

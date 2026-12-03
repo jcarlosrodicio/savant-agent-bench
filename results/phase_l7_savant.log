@@ -1,0 +1,11 @@
+fase l7: 9 ejecuciones, presupuesto $0.26, ya gastado $0.0562
+PASS    l7_nombres_indescubribles    savant14   r1 score=1.00    11.9s req=2 peak=1421 $0.0005 
+PASS    l7_nombres_indescubribles    savant14   r2 score=1.00    31.6s req=2 peak=1419 $0.0006 
+PASS    l7_fx_intermitente           savant14   r0 score=1.00    41.5s req=7 peak=5548 $0.0016 
+PASS    l7_fx_intermitente           savant14   r1 score=1.00    57.2s req=6 peak=5768 $0.0016 
+PASS    l7_nombres_indescubribles    savant14   r0 score=1.00    93.1s req=3 peak=2976 $0.0012 
+PASS    l7_fx_intermitente           savant14   r2 score=1.00    59.9s req=6 peak=5578 $0.0016 
+PARTIAL l7_limpieza_contradictoria   savant14   r0 score=0.67    60.3s req=5 peak=5851 $0.0017 
+PASS    l7_informe_cacheado          savant14   r0 score=1.00    46.5s req=8 peak=5942 $0.0020 
+PARTIAL l7_test_colgado              savant14   r0 score=0.90   246.9s req=21 peak=10695 $0.0050 
+fin fase l7: gastado $0.0722

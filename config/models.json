@@ -1,0 +1,38 @@
+{
+  "thinking": "medium",
+  "models": {
+    "inkling": {
+      "id": "thinkingmachines/inkling-2-mini",
+      "context_window": 1048576,
+      "max_tokens": 65536,
+      "cost_per_m": {
+        "input": 0.06,
+        "output": 0.24,
+        "cacheRead": 0.012,
+        "cacheWrite": 0
+      }
+    },
+    "dsflash41": {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "context_window": 1048576,
+      "max_tokens": 65536,
+      "cost_per_m": {
+        "input": 0.14,
+        "output": 0.42,
+        "cacheRead": 0.0042,
+        "cacheWrite": 0
+      }
+    },
+    "savant14": {
+      "id": "subq-savant-1.4",
+      "context_window": 4000000,
+      "max_tokens": 65536,
+      "cost_per_m": {
+        "input": 0.1,
+        "output": 0.5,
+        "cacheRead": 0.01,
+        "cacheWrite": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+fase l4x: 2 ejecuciones, presupuesto $0.89, ya gastado $0.2911
+FAIL    l4_constraint_roster         savant14   r0 score=0.00  2400.0s req=18 peak=38708 $0.0292 
+FAIL    l4_constraint_roster         savant14   r1 score=0.00  2400.0s req=31 peak=62616 $0.0402 
+fin fase l4x: gastado $0.3604

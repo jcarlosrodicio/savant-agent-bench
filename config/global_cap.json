@@ -1,0 +1,5 @@
+{
+ "_nota": "2026-12-03: tope para SubQ Savant 1.4 (créditos de SubQ, 8 USD). La línea base es el gasto total del proxy antes de empezar (OpenRouter 5,36 USD + humo de SubQ). Antes: cap 13 USD sobre baseline 1,5633 (saldo OpenRouter).",
+ "baseline_proxy_usd": 5.3613,
+ "cap_usd": 8.0
+}

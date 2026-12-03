@@ -1,0 +1,18 @@
+fase l3: 16 ejecuciones, presupuesto $0.96, ya gastado $0.3587
+PASS    l3_debug_pedidos             savant14   r1 score=1.00   127.6s req=8 peak=17003 $0.0062 
+PASS    l3_debug_pedidos             savant14   r2 score=1.00   182.8s req=9 peak=16532 $0.0061 
+PASS    l3_debug_pedidos             savant14   r0 score=1.00   229.1s req=10 peak=24390 $0.0105 
+PASS    l3_debug_reservas_node       savant14   r0 score=1.00   168.6s req=12 peak=19035 $0.0067 
+PASS    l3_feature_reservas_biblio   savant14   r0 score=1.00   254.2s req=11 peak=24124 $0.0112 
+PASS    l3_feature_reservas_biblio   savant14   r1 score=1.00   250.8s req=11 peak=23284 $0.0107 
+PASS    l3_docs_proveedores          savant14   r0 score=1.00   105.0s req=9 peak=17255 $0.0059 
+PASS    l3_conciliacion              savant14   r0 score=1.00   167.0s req=9 peak=41269 $0.0114 
+PASS    l3_feature_reservas_biblio   savant14   r2 score=1.00   388.3s req=14 peak=26070 $0.0114 
+PASS    l3_incidencia_pool           savant14   r0 score=1.00    97.1s req=10 peak=21078 $0.0051 
+PASS    l3_conciliacion              savant14   r1 score=1.00   265.9s req=13 peak=39045 $0.0143 
+PASS    l3_conciliacion              savant14   r2 score=1.00   183.5s req=9 peak=34275 $0.0106 
+PASS    l3_cobros_duplicados         savant14   r0 score=1.00   227.3s req=15 peak=71036 $0.0205 
+PASS    l3_analisis_ventas           savant14   r0 score=1.00   228.5s req=14 peak=23978 $0.0104 
+PASS    l3_migracion_legacy          savant14   r0 score=1.00   289.7s req=8 peak=15359 $0.0075 
+PASS    l3_ops_nightly               savant14   r0 score=1.00   191.5s req=18 peak=18012 $0.0086 
+fin fase l3: gastado $0.5156

@@ -1,0 +1,3 @@
+fase l5x_retry: 1 ejecuciones, presupuesto $0.3, ya gastado $0.0000
+PASS    l5_motor_sql                 savant14   r0 score=1.00  4203.9s req=40 peak=91989 $0.0701 
+fin fase l5x_retry: gastado $0.0701

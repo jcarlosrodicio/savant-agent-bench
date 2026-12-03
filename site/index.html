@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savant Agent Bench</title>
+<meta name="description" content="SubQ Savant 1.4, DeepSeek V4.1 Flash and Inkling 2 Mini run the same 80 agent tasks in the same harness: accuracy, time, tokens per second and cost.">
+<meta property="og:title" content="Savant Agent Bench">
+<meta property="og:description" content="Same 80 agent tasks, same harness, three models. Savant 1.4 passed the most runs and cost the least, but spent 4.6× longer waiting for the model.">
+<meta property="og:image" content="https://jcarlosrodicio.github.io/savant-agent-bench/og.png">
+<meta property="og:url" content="https://jcarlosrodicio.github.io/savant-agent-bench/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231b1a17'/><path d='M3 12V8M6.5 12V4M10 12V6M13.5 12V9' stroke='%23f3eee4' stroke-width='1.6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <span class="mark">savant-agent-bench</span>
+  <nav>
+    <a href="https://github.com/jcarlosrodicio/savant-agent-bench" data-i18n="repo"></a>
+    <button id="theme" type="button" aria-label="Theme"></button>
+    <button id="lang" type="button" aria-label="Language"></button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker" data-i18n="kicker"></p>
+    <h1 data-i18n="title"></h1>
+    <p class="lede" data-i18n="lede"></p>
+    <div class="legend" id="legend-top"></div>
+    <div class="receipt" id="receipt"></div>
+    <p class="muted small" data-i18n="receipt_note"></p>
+  </section>
+
+  <section class="block" id="s-acc">
+    <h2 data-i18n="acc_title"></h2>
+    <p class="prose" data-i18n="acc_p"></p>
+    <figure class="chart" id="acc-chart"></figure>
+    <p class="finding" data-i18n="acc_finding"></p>
+  </section>
+
+  <section class="block" id="s-time">
+    <h2 data-i18n="time_title"></h2>
+    <p class="prose" data-i18n="time_p"></p>
+    <figure class="chart" id="time-chart"></figure>
+    <p class="finding" data-i18n="time_finding"></p>
+  </section>
+
+  <section class="block" id="s-wait">
+    <h2 data-i18n="wait_title"></h2>
+    <p class="prose" data-i18n="wait_p"></p>
+    <div class="stats" id="lat-stats"></div>
+    <figure class="chart" id="ttft-chart"></figure>
+    <h3 data-i18n="sse_title"></h3>
+    <p class="prose" data-i18n="sse_p"></p>
+    <figure class="chart" id="sse-chart"></figure>
+    <p class="finding" data-i18n="wait_finding"></p>
+  </section>
+
+  <section class="block" id="s-ctx">
+    <h2 data-i18n="ctx_title"></h2>
+    <p class="prose" data-i18n="ctx_p"></p>
+    <figure class="chart" id="ctx-chart"></figure>
+    <div id="ctx-table"></div>
+    <p class="finding" data-i18n="ctx_finding"></p>
+  </section>
+
+  <section class="block" id="s-tasks">
+    <h2 data-i18n="tasks_title"></h2>
+    <p class="prose" data-i18n="tasks_p"></p>
+    <div id="key-tasks"></div>
+    <details class="all">
+      <summary data-i18n="all_tasks"></summary>
+      <div id="all-tasks"></div>
+    </details>
+  </section>
+
+  <section class="block" id="s-cost">
+    <h2 data-i18n="cost_title"></h2>
+    <p class="prose" data-i18n="cost_p"></p>
+    <figure class="chart" id="cost-chart"></figure>
+    <div id="cost-table"></div>
+    <p class="finding" data-i18n="cost_finding"></p>
+  </section>
+
+  <section class="block" id="s-subq">
+    <h2 data-i18n="subq_title"></h2>
+    <p class="prose" data-i18n="subq_p"></p>
+    <ol class="issues" id="issues"></ol>
+    <h3 data-i18n="hour_title"></h3>
+    <p class="prose" data-i18n="hour_p"></p>
+    <figure class="chart" id="hour-chart"></figure>
+  </section>
+
+  <section class="block" id="s-take">
+    <h2 data-i18n="take_title"></h2>
+    <ul class="takeaways" id="takeaways"></ul>
+  </section>
+
+  <section class="block" id="s-method">
+    <h2 data-i18n="method_title"></h2>
+    <ol class="method" id="method"></ol>
+    <h3 data-i18n="caveats_title"></h3>
+    <ul class="method" id="caveats"></ul>
+    <h3 data-i18n="reproduce"></h3>
+    <pre class="code"><code>git clone https://github.com/jcarlosrodicio/savant-agent-bench
+cd savant-agent-bench
+# proxy to SubQ (key stays outside the sandbox)
+ORK=$SUBQ_API_KEY python3 harness/proxy.py --port 8765 \
+  --log results/proxy.jsonl --pins config/pins.json --upstream https://api.subq.ai/v1
+./harness/run_phases_savant.sh
+python3 harness/analyze.py --phases l3,l4,l4x,l5,l5x,l5x_retry,l6,l7,l7b
+python3 harness/site_data.py</code></pre>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-i18n="footer"></p>
+</footer>
+
+<div class="tip" id="tip" role="status" hidden></div>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

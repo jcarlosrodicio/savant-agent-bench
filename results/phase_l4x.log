@@ -1,0 +1,6 @@
+fase l4x: 4 ejecuciones, presupuesto $0.6, ya gastado $0.0000
+PASS    l4_constraint_roster         dsflash41  r0 score=1.00   308.9s req=24 peak=48642 $0.0209 
+PASS    l4_constraint_roster         dsflash41  r1 score=1.00   501.6s req=19 peak=62102 $0.0267 
+PASS    l4_constraint_roster         inkling    r0 score=1.00  1928.2s req=38 peak=77758 $0.0366 
+PARTIAL l4_constraint_roster         inkling    r1 score=0.50  2400.1s req=82 peak=258181 $0.2069 
+fin fase l4x: gastado $0.2911

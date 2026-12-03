@@ -1,0 +1,39 @@
+{
+ "_nota": "Estimación previa a la ejecución (2026-12-01). Supuestos por ejecución: L3 ~400K tokens de prompt acumulados y ~15K de salida; L4 ~800K; L5 ~3M; L7 ~200K. Sin contar el descuento por caché. Precios: Inkling 0.06/0.24 USD por millón; DeepSeek V4.1 Flash 0.14/0.42 USD por millón (caché 0.0042).",
+ "phases": {
+  "l3": {
+   "runs_per_model": 16,
+   "est_usd": 1.5,
+   "cap_usd": 4
+  },
+  "l4": {
+   "runs_per_model": 16,
+   "est_usd": 2.8,
+   "cap_usd": 2
+  },
+  "l5": {
+   "runs_per_model": 10,
+   "est_usd": 6.5,
+   "cap_usd": 5
+  },
+  "l6": {
+   "runs_per_model": 20,
+   "est_usd": 2.5,
+   "cap_usd": 4,
+   "detalle": "A: 6 niveles x3 (Inkling ~0.47, DeepSeek ~1.15); B: 2 tareas (~0.7)"
+  },
+  "l7": {
+   "runs_per_model": 10,
+   "est_usd": 0.5,
+   "cap_usd": 1
+  },
+  "diag": {
+   "est_usd": 2.0,
+   "cap_usd": 1.5
+  }
+ },
+ "total_est_usd": 15.8,
+ "total_cap_usd": 13.0,
+ "ya_gastado_preparacion_usd": 2.0,
+ "_nota_reajuste": "2026-12-01: saldo real de la cuenta 16,2 USD y key con límite propio de 3 USD (agotado tras L3 y medio L4). Topes reajustados; gasto real L3 = 0,36 USD (10x por debajo de lo estimado por la caché ~95 %)."
+}

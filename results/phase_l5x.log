@@ -1,0 +1,18 @@
+fase l5x: 16 ejecuciones, presupuesto $1.2, ya gastado $0.0000
+PASS    l5_cuadrante_turnos          dsflash41  r1 score=1.00   198.9s req=26 peak=37021 $0.0146 
+PASS    l5_cuadrante_turnos          inkling    r0 score=1.00   454.8s req=39 peak=64592 $0.0312 
+PASS    l5_cuadrante_turnos          dsflash41  r0 score=1.00   535.5s req=37 peak=53996 $0.0264 
+PASS    l5_migracion_crm             dsflash41  r0 score=1.00   249.7s req=29 peak=53661 $0.0229 
+PASS    l5_migracion_crm             inkling    r0 score=1.00   273.8s req=49 peak=62240 $0.0371 
+PASS    l5_migracion_crm             inkling    r1 score=1.00   219.8s req=32 peak=52842 $0.0209 
+PASS    l5_migracion_crm             dsflash41  r1 score=1.00   317.6s req=40 peak=75431 $0.0333 
+PASS    l5_cuadrante_turnos          inkling    r1 score=1.00  1342.8s req=97 peak=167024 $0.1386 
+PARTIAL l5_motor_sql                 dsflash41  r0 score=0.99   656.2s req=43 peak=128493 $0.0633 
+PARTIAL l5_motor_sql                 inkling    r0 score=0.99   914.6s req=64 peak=202378 $0.1699 
+PARTIAL l5_inventario_evolutivo      dsflash41  r0 score=0.98   331.7s req=27 peak=62262 $0.0291 
+PASS    l5_motor_sql                 dsflash41  r1 score=1.00   688.7s req=49 peak=121905 $0.0628 
+PARTIAL l5_inventario_evolutivo      inkling    r0 score=0.98   415.0s req=23 peak=78801 $0.0318 
+PARTIAL l5_inventario_evolutivo      inkling    r1 score=0.98   363.5s req=32 peak=65037 $0.0274 
+PARTIAL l5_motor_sql                 inkling    r1 score=0.96   965.5s req=44 peak=159107 $0.0933 
+PASS    l5_inventario_evolutivo      dsflash41  r1 score=1.00   324.9s req=28 peak=67292 $0.0299 
+fin fase l5x: gastado $0.8324

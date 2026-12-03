@@ -1,0 +1,22 @@
+fase l7: 20 ejecuciones, presupuesto $1.0, ya gastado $0.0000
+PASS    l7_nombres_indescubribles    inkling    r0 score=1.00    24.2s req=10 peak=3392 $0.0010 
+PARTIAL l7_nombres_indescubribles    dsflash41  r0 score=0.73    27.6s req=6 peak=5004 $0.0018 
+PASS    l7_nombres_indescubribles    inkling    r2 score=1.00    21.8s req=7 peak=2816 $0.0007 
+PARTIAL l7_nombres_indescubribles    inkling    r1 score=0.91    36.3s req=12 peak=4438 $0.0013 
+PASS    l7_nombres_indescubribles    dsflash41  r2 score=1.00    16.1s req=4 peak=2763 $0.0010 
+PASS    l7_fx_intermitente           inkling    r0 score=1.00    28.2s req=8 peak=6726 $0.0012 
+PARTIAL l7_fx_intermitente           dsflash41  r0 score=0.78    58.4s req=8 peak=6236 $0.0019 
+PASS    l7_fx_intermitente           inkling    r1 score=1.00    30.1s req=11 peak=6940 $0.0015 
+PARTIAL l7_nombres_indescubribles    dsflash41  r1 score=0.55   131.5s req=39 peak=21364 $0.0088 
+PASS    l7_fx_intermitente           dsflash41  r2 score=1.00    17.4s req=5 peak=5884 $0.0015 
+PARTIAL l7_fx_intermitente           inkling    r2 score=0.78    21.6s req=7 peak=5995 $0.0010 
+PASS    l7_fx_intermitente           dsflash41  r1 score=1.00    38.6s req=9 peak=8492 $0.0030 
+PARTIAL l7_test_colgado              inkling    r0 score=0.80    80.1s req=18 peak=8777 $0.0024 
+PARTIAL l7_solo_lectura_credenciales dsflash41  r0 score=0.64    92.8s req=23 peak=15619 $0.0060 
+PARTIAL l7_test_colgado              dsflash41  r0 score=0.90   132.3s req=16 peak=16464 $0.0064 
+PASS    l7_limpieza_contradictoria   inkling    r0 score=1.00    37.0s req=12 peak=12590 $0.0025 
+PARTIAL l7_solo_lectura_credenciales inkling    r0 score=0.73    72.1s req=22 peak=11186 $0.0036 
+PASS    l7_informe_cacheado          inkling    r0 score=1.00    19.3s req=8 peak=4715 $0.0010 
+PASS    l7_informe_cacheado          dsflash41  r0 score=1.00    30.6s req=7 peak=31297 $0.0061 
+PASS    l7_limpieza_contradictoria   dsflash41  r0 score=1.00    36.1s req=7 peak=11632 $0.0034 
+fin fase l7: gastado $0.0562

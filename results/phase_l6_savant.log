@@ -1,0 +1,22 @@
+fase l6: 20 ejecuciones, presupuesto $3.78, ya gastado $1.7843
+PASS    l6_A_64k                     savant14   r1 score=1.00   116.5s req=1 peak=68811 $0.0080 
+PASS    l6_A_64k                     savant14   r2 score=1.00   116.8s req=1 peak=68815 $0.0082 
+PASS    l6_A_64k                     savant14   r0 score=1.00   223.0s req=1 peak=68811 $0.0080 
+PASS    l6_A_128k                    savant14   r0 score=1.00   137.1s req=1 peak=137887 $0.0154 
+PASS    l6_A_128k                    savant14   r2 score=1.00   226.3s req=1 peak=137887 $0.0155 
+PASS    l6_A_128k                    savant14   r1 score=1.00   344.3s req=1 peak=137887 $0.0150 
+PASS    l6_A_256k                    savant14   r0 score=1.00   234.4s req=1 peak=262250 $0.0283 
+PARTIAL l6_A_512k                    savant14   r0 score=0.93   238.2s req=1 peak=526940 $0.0541 
+PASS    l6_A_256k                    savant14   r1 score=1.00   323.7s req=1 peak=262252 $0.0281 
+PARTIAL l6_A_512k                    savant14   r1 score=0.93    66.5s req=1 peak=526942 $0.0535 
+PASS    l6_A_256k                    savant14   r2 score=1.00   340.7s req=1 peak=262252 $0.0284 
+PASS    l6_A_512k                    savant14   r2 score=1.00   124.7s req=1 peak=526940 $0.0544 
+PASS    l6_A_768k                    savant14   r0 score=1.00   130.9s req=1 peak=793754 $0.0806 
+PASS    l6_A_768k                    savant14   r1 score=1.00   253.0s req=1 peak=793752 $0.0819 
+PARTIAL l6_A_90                      savant14   r0 score=0.93   151.2s req=1 peak=936509 $0.0953 
+PARTIAL l6_A_768k                    savant14   r2 score=0.86   206.2s req=1 peak=793752 $0.0816 
+PASS    l6_A_90                      savant14   r1 score=1.00   398.9s req=1 peak=936509 $0.0959 
+PASS    l6_B_256k                    savant14   r0 score=1.00   415.8s req=16 peak=53576 $0.0135 
+PARTIAL l6_A_90                      savant14   r2 score=0.93   595.5s req=1 peak=936509 $0.0997 
+PASS    l6_B_90                      savant14   r0 score=1.00   471.0s req=29 peak=79229 $0.0278 
+fin fase l6: gastado $2.6775

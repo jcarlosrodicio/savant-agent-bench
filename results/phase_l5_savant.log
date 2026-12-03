@@ -1,0 +1,8 @@
+fase l5: 6 ejecuciones, presupuesto $1.27, ya gastado $0.4734
+PASS    l5_dossier_due_diligence     savant14   r0 score=1.00   721.4s req=15 peak=48604 $0.0183 
+PARTIAL l5_cierre_contable           savant14   r0 score=0.95   818.6s req=21 peak=45741 $0.0227 
+PASS    l5_cuadrante_turnos          savant14   r0 score=1.00   951.4s req=25 peak=34315 $0.0207 
+PASS    l5_migracion_crm             savant14   r0 score=1.00   734.5s req=27 peak=39252 $0.0212 
+PASS    l5_inventario_evolutivo      savant14   r0 score=1.00   883.0s req=14 peak=41243 $0.0213 
+PASS    l5_motor_sql                 savant14   r0 score=1.00  3526.7s req=29 peak=86541 $0.0579 
+fin fase l5: gastado $0.6355

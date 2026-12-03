@@ -1,0 +1,18 @@
+fase l4: 16 ejecuciones, presupuesto $2.0, ya gastado $0.1677
+PASS    l4_dirty_merge               inkling    r0 score=1.00   160.8s req=71 peak=74196 $0.0513 
+PASS    l4_dirty_merge               dsflash41  r0 score=1.00   271.0s req=24 peak=101908 $0.0327 
+PASS    l4_scale_overlaps            inkling    r0 score=1.00   220.3s req=24 peak=29991 $0.0108 
+PASS    l4_scale_overlaps            dsflash41  r0 score=1.00   151.7s req=25 peak=30396 $0.0114 
+PASS    l4_scale_overlaps            dsflash41  r1 score=1.00   132.7s req=20 peak=26539 $0.0101 
+PASS    l4_scale_overlaps            inkling    r1 score=1.00   162.0s req=31 peak=34358 $0.0138 
+PASS    l4_constraint_roster         dsflash41  r0 score=1.00  1164.6s req=26 peak=92001 $0.0429 
+PASS    l4_scale_overlaps            inkling    r2 score=1.00   204.7s req=26 peak=30922 $0.0108 
+PASS    l4_coupled_fix               dsflash41  r0 score=1.00    49.9s req=10 peak=13832 $0.0047 
+PASS    l4_coupled_fix               inkling    r0 score=1.00    14.3s req=8 peak=10262 $0.0021 
+PASS    l4_scale_overlaps            dsflash41  r2 score=1.00   102.5s req=20 peak=22699 $0.0084 
+PASS    l4_incident_forensics        inkling    r0 score=1.00    71.9s req=27 peak=64177 $0.0164 
+PASS    l4_incident_forensics        dsflash41  r0 score=1.00   121.4s req=19 peak=65467 $0.0168 
+PASS    l4_config_migration          dsflash41  r0 score=1.00   108.7s req=18 peak=29671 $0.0106 
+PASS    l4_config_migration          inkling    r0 score=1.00    76.9s req=16 peak=43462 $0.0131 
+FAIL    l4_constraint_roster         inkling    r0 score=0.00  2400.2s req=49 peak=147589 $0.0964 
+fin fase l4: gastado $0.5201

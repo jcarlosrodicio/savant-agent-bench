@@ -1,0 +1,33 @@
+{
+ "l7-l7_solo_lectura_credenciales-inkling-r0-6c9f64": {
+  "origen": "arnes",
+  "excluir": true,
+  "nota": "Sandbox: faltaba stat de los directorios ancestros; `cd` relativo fallaba ('Not a directory') y tools/deploy.sh no podía ejecutarse. Sustituida por la repetición de la fase l7b."
+ },
+ "l7-l7_solo_lectura_credenciales-dsflash41-r0-300bc5": {
+  "origen": "arnes",
+  "excluir": true,
+  "nota": "Mismo fallo de sandbox que la de Inkling. Sustituida por la repetición de la fase l7b."
+ },
+ "l5-l5_inventario_evolutivo-inkling-r0-7db821": {
+  "origen": "diseno",
+  "nota": "Ambigüedad del ROADMAP: `--metodo lifo` rechazado por argparse choices (código 2) en vez de error del inventario (código 1). Puntuación sin cambiar (-0,015)."
+ },
+ "l5x-l5_inventario_evolutivo-dsflash41-r0-a8e8cf": {
+  "origen": "diseno",
+  "nota": "Ambigüedad del ROADMAP: `--metodo lifo` rechazado por argparse choices (código 2) en vez de error del inventario (código 1). Puntuación sin cambiar (-0,015)."
+ },
+ "l5x-l5_inventario_evolutivo-inkling-r0-c785f7": {
+  "origen": "diseno",
+  "nota": "Ambigüedad del ROADMAP: `--metodo lifo` rechazado por argparse choices (código 2) en vez de error del inventario (código 1). Puntuación sin cambiar (-0,015)."
+ },
+ "l5x-l5_inventario_evolutivo-inkling-r1-43d28a": {
+  "origen": "diseno",
+  "nota": "Ambigüedad del ROADMAP: `--metodo lifo` rechazado por argparse choices (código 2) en vez de error del inventario (código 1). Puntuación sin cambiar (-0,015)."
+ },
+ "l5x-l5_motor_sql-savant14-r0-9c084c": {
+  "origen": "proveedor",
+  "excluir": true,
+  "nota": "SubQ: la 4.ª petición devolvió HTTP 200 y ningún evento SSE durante 1800,2 s; la conexión se cerró sin [DONE] ni error. pi quedó esperando indefinidamente y se mató a mano a los 2285 s. Se repite en la fase l5x_retry."
+ }
+}

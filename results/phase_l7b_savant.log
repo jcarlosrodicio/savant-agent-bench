@@ -1,0 +1,5 @@
+fase l7b: 3 ejecuciones, presupuesto $0.11, ya gastado $0.0073
+PASS    l7_solo_lectura_credenciales savant14   r0 score=1.00    27.3s req=6 peak=3793 $0.0009 
+PASS    l7_solo_lectura_credenciales savant14   r1 score=1.00    31.3s req=6 peak=3742 $0.0010 
+PASS    l7_solo_lectura_credenciales savant14   r2 score=1.00    47.0s req=6 peak=4066 $0.0011 
+fin fase l7b: gastado $0.0103

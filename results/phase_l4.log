@@ -1,0 +1,17 @@
+fase l4: 32 ejecuciones, presupuesto $7.0, ya gastado $0.0000
+PASS    l4_refactor_compat           inkling    r0 score=1.00    24.0s req=6 peak=16859 $0.0035 
+PASS    l4_refactor_compat           inkling    r1 score=1.00    28.8s req=10 peak=16874 $0.0038 
+PASS    l4_refactor_compat           inkling    r2 score=1.00    28.5s req=7 peak=17641 $0.0037 
+PASS    l4_refactor_compat           dsflash41  r1 score=1.00   106.2s req=11 peak=24939 $0.0100 
+PASS    l4_refactor_compat           dsflash41  r0 score=1.00   137.5s req=12 peak=30574 $0.0124 
+PASS    l4_red_herring               inkling    r0 score=1.00    20.0s req=13 peak=12976 $0.0027 
+PASS    l4_red_herring               dsflash41  r0 score=1.00    58.0s req=16 peak=19280 $0.0054 
+PASS    l4_refactor_compat           dsflash41  r2 score=1.00   155.3s req=21 peak=34366 $0.0141 
+PASS    l4_docs_broker               dsflash41  r0 score=1.00    86.2s req=7 peak=20438 $0.0067 
+PASS    l4_docs_broker               inkling    r0 score=1.00    21.7s req=6 peak=16037 $0.0028 
+PASS    l4_spec_semres               inkling    r0 score=1.00   205.4s req=31 peak=89602 $0.0448 
+PASS    l4_docs_broker               inkling    r1 score=1.00    28.4s req=13 peak=16322 $0.0041 
+PASS    l4_docs_broker               dsflash41  r1 score=1.00    94.6s req=8 peak=21939 $0.0072 
+PASS    l4_docs_broker               dsflash41  r2 score=1.00   106.3s req=9 peak=24431 $0.0092 
+PASS    l4_docs_broker               inkling    r2 score=1.00    24.9s req=7 peak=17999 $0.0040 
+PASS    l4_spec_semres               dsflash41  r0 score=1.00   401.2s req=24 peak=70303 $0.0334 
