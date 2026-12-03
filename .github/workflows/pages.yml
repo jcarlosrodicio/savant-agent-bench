@@ -23,10 +23,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # the published numbers must match the raw data in the repo
-      - run: python3 harness/site_data.py --out /tmp/results.json && cmp <(python3 -c "import json;d=json.load(open('/tmp/results.json'));d.pop('generated');print(json.dumps(d,sort_keys=True))") <(python3 -c "import json;d=json.load(open('site/data/results.json'));d.pop('generated');print(json.dumps(d,sort_keys=True))")
-        shell: bash
+      - name: Published numbers match the raw data
         env:
           TZ: Europe/Madrid  # ttft_by_hour is in CET
+        run: |
+          python3 harness/site_data.py --out /tmp/results.json
+          python3 - <<'PY'
+          import json, sys
+          a = json.load(open("/tmp/results.json")); b = json.load(open("site/data/results.json"))
+          bad = [k for k in a if k != "generated" and a[k] != b.get(k)]
+          for k in bad:
+              print("DIFF", k, json.dumps(a[k])[:1500], "\n---\n", json.dumps(b[k])[:1500])
+          sys.exit(1 if bad else 0)
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
